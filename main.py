@@ -104,5 +104,62 @@ def view_transcript(filename):
     else:
         return jsonify({"error": "Transcript not found"}), 404
 
+import re
+from flask import send_file, make_response
+
+from src.preprocess.claim_extractor import extract_claims
+from src.preprocess.contradiction_detector import detect_contradictions
+
+def generate_submission_json(subject, session, transcript_text):
+    # Use claim extractor and contradiction detector to analyze transcript_text
+    claims = extract_claims(transcript_text)
+    contradictions = detect_contradictions(claims)
+
+    # Build revealed_truth dictionary from claims
+    revealed_truth = {
+        "programming_experience": claims.get("programming_experience", ""),
+        "programming_language": claims.get("programming_language", ""),
+        "skill_mastery": claims.get("skill_mastery", ""),
+        "leadership_claims": claims.get("leadership_claims", ""),
+        "team_experience": claims.get("team_experience", ""),
+        "skills and other keywords": claims.get("skills_and_other_keywords", [])
+    }
+
+    # Build deception_patterns list from contradictions
+    deception_patterns = []
+    for contradiction in contradictions:
+        deception_patterns.append({
+            "lie_type": contradiction.get("lie_type", ""),
+            "contradictory_claims": contradiction.get("contradictory_claims", [])
+        })
+
+    submission = {
+        "shadow_id": f"{subject}_{session}",
+        "revealed_truth": revealed_truth,
+        "deception_patterns": deception_patterns
+    }
+    return submission
+
+@app.route('/api/submission/<subject>/<session>', methods=['GET'])
+def get_submission(subject, session):
+    # For demo, read transcript file and generate submission JSON
+    transcript_folder = app.config["TRANSCRIPTS_FOLDER"]
+    pattern = re.compile(rf"{re.escape(subject)}_session{re.escape(session)}_\\d+\\.txt")
+    transcript_file = None
+    for filename in os.listdir(transcript_folder):
+        if pattern.match(filename):
+            transcript_file = os.path.join(transcript_folder, filename)
+            break
+    if not transcript_file:
+        return {"error": "Transcript not found"}, 404
+
+    with open(transcript_file, "r", encoding="utf-8") as f:
+        transcript_text = f.read()
+
+    submission_json = generate_submission_json(subject, session, transcript_text)
+    response = make_response(json.dumps(submission_json, indent=2))
+    response.headers['Content-Type'] = 'application/json'
+    return response
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", debug=True)
