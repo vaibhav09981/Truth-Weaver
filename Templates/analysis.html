@@ -1,0 +1,151 @@
+<!doctype html>
+<html>
+<head>
+    <title>Truth Weaver - Subject Analysis</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-balance-scale"></i> Truth Weaver</h1>
+        <p>AI Detective for Audio Analysis</p>
+    </header>
+    
+    <nav>
+        <a href="/"><i class="fas fa-home"></i> Home</a>
+        <a href="/transcripts"><i class="fas fa-file-alt"></i> Transcripts</a>
+        <a href="#"><i class="fas fa-book"></i> Documentation</a>
+        <a href="#"><i class="fas fa-envelope"></i> Contact</a>
+    </nav>
+    
+    <div class="container">
+        <h1>Subject Analysis: {{ subject }}</h1>
+        
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="contradictions"><i class="fas fa-exclamation-triangle"></i> Contradictions</button>
+            <button class="tab-btn" data-tab="truth"><i class="fas fa-lightbulb"></i> Truth Inference</button>
+            <button class="tab-btn" data-tab="json"><i class="fas fa-code"></i> JSON Output</button>
+        </div>
+        
+        <div class="tab-content">
+            <div class="tab-pane active" id="contradictions">
+                <h2>Detected Contradictions</h2>
+                {% if contradictions|length > 0 %}
+                <div class="contradictions-list">
+                    {% for contradiction in contradictions %}
+                    <div class="contradiction-item">
+                        <div class="contradiction-claims">
+                            <div class="contradiction-claim">
+                                <span class="session-badge">Session {{ contradiction.session1 }}</span>
+                                <span class="claim-text">{{ contradiction.claim1 }}</span>
+                            </div>
+                            <div class="contradiction-vs"><i class="fas fa-exchange-alt"></i></div>
+                            <div class="contradiction-claim">
+                                <span class="session-badge">Session {{ contradiction.session2 }}</span>
+                                <span class="claim-text">{{ contradiction.claim2 }}</span>
+                            </div>
+                        </div>
+                        <div class="contradiction-explanation">
+                            <strong>Explanation:</strong> {{ contradiction.explanation }}
+                        </div>
+                        <div class="contradiction-severity">
+                            <div class="severity-bar">
+                                <div class="severity-level" style="width: {{ contradiction.severity * 100 }}%;"></div>
+                            </div>
+                            <div class="severity-value">Severity: {{ (contradiction.severity * 100)|round|int }}%</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p>No contradictions were detected between sessions.</p>
+                {% endif %}
+            </div>
+            
+            <div class="tab-pane" id="truth">
+                <h2>Inferred Truth</h2>
+                {% if truth_inference.inferred_truths|length > 0 %}
+                <div class="truths-list">
+                    {% for truth in truth_inference.inferred_truths %}
+                    <div class="truth-item">
+                        <div class="truth-topic">{{ truth.topic }}</div>
+                        <div class="truth-statement">{{ truth.truth }}</div>
+                        <div class="truth-explanation">
+                            <strong>Explanation:</strong> {{ truth.explanation }}
+                        </div>
+                        <div class="truth-confidence">
+                            <div class="confidence-bar">
+                                <div class="confidence-level" style="width: {{ truth.confidence * 100 }}%;"></div>
+                            </div>
+                            <div class="confidence-value">Confidence: {{ (truth.confidence * 100)|round|int }}%</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p>No truth inferences were generated.</p>
+                {% endif %}
+            </div>
+            
+            <div class="tab-pane" id="json">
+                <h2>JSON Output</h2>
+                <div class="json-section">
+                    <h3>Contradictions JSON</h3>
+                    <pre class="json-output">{{ contradictions|tojson(indent=2) }}</pre>
+                </div>
+                <div class="json-section">
+                    <h3>Truth Inference JSON</h3>
+                    <pre class="json-output">{{ truth_inference|tojson(indent=2) }}</pre>
+                </div>
+            </div>
+        </div>
+        
+        <div class="actions">
+            <a href="/" class="button"><i class="fas fa-upload"></i> Upload Another File</a>
+            <a href="/transcripts" class="button"><i class="fas fa-list"></i> View All Transcripts</a>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About Truth Weaver</h4>
+                <p>An AI-powered tool for analyzing audio testimonies and detecting contradictions.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/transcripts">Transcripts</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Truth Weaver | Innov8 3.0 Hackathon Project</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabPanes = document.querySelectorAll('.tab-pane');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all buttons and panes
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    tabPanes.forEach(p => p.classList.remove('active'));
+                    
+                    // Add active class to current button
+                    this.classList.add('active');
+                    
+                    // Show the corresponding tab pane
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

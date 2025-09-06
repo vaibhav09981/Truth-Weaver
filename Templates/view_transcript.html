@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+    <title>Truth Weaver - View Transcript</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Truth Weaver</h1>
+        <p>AI Detective for Audio Analysis</p>
+    </header>
+    
+    <nav>
+        <a href="/">Home</a>
+        <a href="/transcripts">Transcripts</a>
+        <a href="#">Documentation</a>
+        <a href="#">Contact</a>
+    </nav>
+    
+    <div class="container">
+        <h1>Transcript Details</h1>
+        
+        <div class="result-section">
+            <h2>Audio Details</h2>
+            <p><strong>Subject ID:</strong> {{ subject }}</p>
+            <p><strong>Session Number:</strong> {{ session }}</p>
+            <p><strong>Filename:</strong> {{ filename }}</p>
+        </div>
+        
+        <div class="result-section">
+            <h2>Full Transcript</h2>
+            <div class="transcript-box">
+                {{ content }}
+            </div>
+        </div>
+        
+        <div class="actions">
+            <a href="/transcripts" class="button">Back to All Transcripts</a>
+            <a href="/" class="button">Upload Another File</a>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2024 Truth Weaver | Innov8 3.0 Hackathon Project</p>
+    </footer>
+</body>
+</html>

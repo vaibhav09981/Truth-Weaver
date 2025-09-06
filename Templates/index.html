@@ -1,6 +1,62 @@
 <!doctype html>
 <html>
 <head>
+    <title>Truth Weaver - AI Detective</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Truth Weaver</h1>
+        <p>AI Detective for Audio Analysis</p>
+    </header>
+    
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Documentation</a>
+        <a href="#">Contact</a>
+    </nav>
+    
+    <div class="container">
+        <h1>Uncover the Truth from Audio Testimonies</h1>
+        <p>Truth Weaver analyzes multiple audio sessions, transcribes them, detects contradictions, and reveals the most likely truth. Upload your audio files below to begin the analysis.</p>
+        
+        <div class="upload-section">
+            <h2>Upload Audio Files</h2>
+            <form method="post" enctype="multipart/form-data">
+                <label for="file">Select Audio File (Session 1-5):</label>
+                <input type="file" name="file" id="file" accept="audio/*">
+                
+                <label for="subject">Subject ID:</label>
+                <input type="text" name="subject" id="subject" placeholder="e.g., phoenix_2024">
+                
+                <label for="session">Session Number:</label>
+                <input type="text" name="session" id="session" placeholder="e.g., 1">
+                
+                <input type="submit" value="Upload and Analyze">
+            </form>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <h3>Audio Transcription</h3>
+                <p>Convert audio to text with advanced speech recognition</p>
+            </div>
+            <div class="feature">
+                <h3>Contradiction Detection</h3>
+                <p>Identify inconsistencies across multiple sessions</p>
+            </div>
+            <div class="feature">
+                <h3>Truth Inference</h3>
+                <p>Determine the most likely truth from conflicting statements</p>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2024 Truth Weaver | Innov8 3.0 Hackathon Project</p>
+    </footer>
+=======
     <title>Upload an audio file</title>
     <style>
       *{
