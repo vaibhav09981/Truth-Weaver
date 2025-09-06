@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head>
+    <title>Truth Weaver - All Transcripts</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Truth Weaver</h1>
+        <p>AI Detective for Audio Analysis</p>
+    </header>
+    
+    <nav>
+        <a href="/">Home</a>
+        <a href="/transcripts">Transcripts</a>
+        <a href="#">Documentation</a>
+        <a href="#">Contact</a>
+    </nav>
+    
+    <div class="container">
+        <h1>All Transcripts</h1>
+        
+        <div class="transcripts-list">
+            {% if transcripts %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Session</th>
+                            <th>Preview</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for transcript in transcripts %}
+                        <tr>
+                            <td>{{ transcript.subject }}</td>
+                            <td>{{ transcript.session }}</td>
+                            <td>{{ transcript.content }}</td>
+                            <td>
+                                <a href="/transcript/{{ transcript.filename }}" class="button small">View</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No transcripts available yet. <a href="/">Upload an audio file</a> to create one.</p>
+            {% endif %}
+        </div>
+        
+        <div class="actions">
+            <a href="/" class="button">Upload New Audio</a>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2024 Truth Weaver | Innov8 3.0 Hackathon Project</p>
+    </footer>
+</body>
+</html>
